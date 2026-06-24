@@ -1,0 +1,32 @@
+{
+  "info": {
+    "name": "BFHL Hierarchy API",
+    "description": "Postman collection for the BFHL backend endpoint.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Analyze BFHL Data",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"data\": [\"A->B\", \"A->C\", \"B->D\"]\n}"
+        },
+        "url": {
+          "raw": "http://localhost:5000/bfhl",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "5000",
+          "path": ["bfhl"]
+        }
+      }
+    }
+  ]
+}
