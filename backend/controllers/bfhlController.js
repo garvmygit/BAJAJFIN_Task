@@ -36,12 +36,18 @@ exports.processGraph = async (req, res) => {
       const has_cycle = cycleDetector.detectCycle(componentNodes, graph.adjList);
       const root = treeBuilder.findRoot(componentNodes, graph.parentMap, has_cycle);
       const tree = has_cycle ? {} : treeBuilder.buildTree(root, graph.adjList);
-
-      return {
+      const hierarchy = {
         root,
         tree,
-        has_cycle,
       };
+
+      if (has_cycle) {
+        hierarchy.has_cycle = true;
+      } else {
+        hierarchy.depth = summaryGenerator.getDepth(tree[root]);
+      }
+
+      return hierarchy;
     });
 
     const summary = summaryGenerator.generateSummary(hierarchies);

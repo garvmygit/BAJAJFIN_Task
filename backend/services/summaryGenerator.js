@@ -24,7 +24,7 @@ function generateSummary(hierarchies) {
     }
 
     total_trees += 1;
-    const depth = getDepth(hierarchy.tree);
+    const depth = getDepth(hierarchy.tree[hierarchy.root]);
     if (depth > largestDepth || (depth === largestDepth && hierarchy.root < largest_tree_root)) {
       largestDepth = depth;
       largest_tree_root = hierarchy.root;
@@ -39,5 +39,6 @@ function generateSummary(hierarchies) {
 }
 
 module.exports = {
+  getDepth,
   generateSummary,
 };
